@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Mundez Integrated Services — Facility Manager Tenant Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--panel:#161c25;--card:#1c2433;
+  --hover:#222d3d;--border:#2a3447;--border2:#334155;
+  --amber:#f59e0b;--amber-d:#b45309;--amber-g:rgba(245,158,11,.12);
+  --green:#22c55e;--green-g:rgba(34,197,94,.12);
+  --red:#ef4444;--red-g:rgba(239,68,68,.12);
+  --blue:#3b82f6;--blue-g:rgba(59,130,246,.12);
+  --txt:#e2e8f0;--txt2:#94a3b8;--txt3:#64748b;
+  --mono:'DM Mono',monospace;--serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;
+  --r:8px;--rl:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--txt);
+  font-size:14px;line-height:1.5;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 80% 10%,rgba(245,158,11,.05) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 70% at 10% 90%,rgba(59,130,246,.04) 0%,transparent 60%);
+  padding:0 0 48px;
+}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+input,textarea,select{font-family:inherit;color:var(--txt)}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--panel)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ── HEADER ── */
+.hdr{
+  background:var(--panel);border-bottom:1px solid var(--border);
+  padding:0 20px;height:58px;
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:50;
+}
+.hdr-mark{
+  width:32px;height:32px;background:var(--amber);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.hdr-brand{font-family:var(--serif);font-size:15px;font-weight:700}
+.hdr-sub{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:var(--amber);text-transform:uppercase}
+.hdr-pill{
+  margin-left:auto;background:var(--card);border:1px solid var(--border);
+  padding:4px 10px;border-radius:6px;font-family:var(--mono);
+  font-size:10px;color:var(--txt3);letter-spacing:.4px;
+}
+
+/* ── LAYOUT ── */
+.page{max-width:680px;margin:0 auto;padding:28px 20px 0}
+
+/* ── HERO ── */
+.hero{text-align:center;margin-bottom:32px}
+.hero-title{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:-.4px;margin-bottom:6px}
+.hero-sub{font-size:14px;color:var(--txt2);max-width:420px;margin:0 auto}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--rl);padding:4px;gap:4px;margin-bottom:24px;
+}
+.tab-btn{
+  flex:1;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:500;
+  color:var(--txt3);transition:all .15s;display:flex;align-items:center;
+  justify-content:center;gap:7px;
+}
+.tab-btn:hover{color:var(--txt);background:var(--hover)}
+.tab-btn.act{background:var(--amber);color:#000}
+.tab-btn.act svg{stroke:#000}
+.tab-pane{display:none}
+.tab-pane.act{display:block}
+
+/* ── CARD ── */
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--rl);overflow:hidden;
+}
+.card-h{
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:9px;
+}
+.card-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.card-title{font-family:var(--mono);font-size:11px;letter-spacing:.7px;color:var(--txt2);text-transform:uppercase}
+.card-b{padding:18px}
+
+/* ── FORM ── */
+.fg{margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+.f-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.8px;
+  color:var(--txt3);text-transform:uppercase;display:block;margin-bottom:5px;
+}
+.f-inp{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  color:var(--txt);padding:10px 13px;border-radius:var(--r);font-size:14px;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.f-inp:focus{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-g)}
+.f-inp::placeholder{color:var(--txt3)}
+.f-select{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  color:var(--txt);padding:9px 32px 9px 12px;border-radius:var(--r);
+  font-size:13px;outline:none;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;
+}
+.f-select:focus{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-g)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-file-btn{
+  width:100%;background:var(--card);border:1px dashed var(--border2);
+  color:var(--txt2);padding:10px 13px;border-radius:var(--r);font-size:13px;
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.f-file-btn:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 18px;border-radius:var(--r);font-size:14px;
+  font-weight:600;transition:all .15s;white-space:nowrap;cursor:pointer;border:none;
+}
+.btn-p{background:var(--amber);color:#000}.btn-p:hover{background:#fbbf24}
+.btn-p:active{transform:scale(.98)}
+.btn-p:disabled{opacity:.5;cursor:not-allowed}
+.btn-g{background:var(--card);color:var(--txt);border:1px solid var(--border)}
+.btn-g:hover{border-color:var(--border2);background:var(--hover)}
+.btn-full{width:100%;justify-content:center}
+
+/* ── NOTE BOX ── */
+.note{
+  background:var(--amber-g);border:1px solid rgba(245,158,11,.2);
+  border-radius:var(--r);padding:10px 13px;font-size:12px;color:var(--txt2);
+  margin-bottom:14px;display:flex;align-items:flex-start;gap:8px;
+}
+.note svg{flex-shrink:0;margin-top:1px}
+
+/* ── SUCCESS STATE ── */
+.success-box{
+  text-align:center;padding:40px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.success-icon{
+  width:56px;height:56px;border-radius:50%;background:var(--green-g);
+  border:2px solid rgba(34,197,94,.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.success-title{font-family:var(--serif);font-size:22px;font-weight:700}
+.success-sub{font-size:13px;color:var(--txt2);max-width:320px}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;bottom:24px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:999;pointer-events:none}
+.toast{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--r);
+  padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:8px;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:auto;
+  animation:slide-in .2s ease;
+}
+.toast.s{border-left:3px solid var(--green)}
+.toast.r{border-left:3px solid var(--red)}
+.toast.i{border-left:3px solid var(--amber)}
+@keyframes slide-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+/* ── LOADING OVERLAY ── */
+.loading-ov{
+  position:fixed;inset:0;background:rgba(13,17,23,.9);
+  display:none;align-items:center;justify-content:center;z-index:200;
+  flex-direction:column;gap:14px;
+}
+.loading-ov.show{display:flex}
+.spinner{
+  width:40px;height:40px;border:3px solid var(--border);
+  border-top-color:var(--amber);border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+.loading-txt{font-family:var(--mono);font-size:11px;color:var(--txt3);letter-spacing:.5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;margin-top:40px;
+  font-family:var(--mono);font-size:10px;color:var(--txt3);letter-spacing:.4px;
+}
+
+@media(max-width:520px){
+  .g2{grid-template-columns:1fr}
+  .hero-title{font-size:22px}
+  .page{padding:20px 14px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-mark">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  </div>
+  <div>
+    <div class="hdr-brand">Mundez Integrated Services</div>
+    <div class="hdr-sub">Facility Manager — Tenant Portal</div>
+  </div>
+  <div class="hdr-pill" id="asset-pill">Loading…</div>
+</header>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-ov" id="loading-ov">
+  <div class="spinner"></div>
+  <div class="loading-txt" id="loading-txt">Loading…</div>
+</div>
+
+<!-- MAIN -->
+<main class="page">
+  <div class="hero">
+    <h1 class="hero-title">How can we help you?</h1>
+    <p class="hero-sub">Use this page to report a maintenance issue or notify us of a service charge payment. No login required.</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn act" onclick="switchTab('issue', this)" role="tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Report an Issue
+    </button>
+    <button class="tab-btn" onclick="switchTab('payment', this)" role="tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Log a Payment
+    </button>
+  </div>
+
+  <!-- ISSUE TAB -->
+  <div class="tab-pane act" id="pane-issue">
+    <div class="card">
+      <div class="card-h">
+        <div class="card-dot" style="background:var(--red)"></div>
+        <div class="card-title">Maintenance / Issue Report</div>
+      </div>
+      <div class="card-b" id="issue-form-wrap">
+        <div class="note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Your report goes directly to the facility manager. Please be as detailed as possible so we can respond quickly.
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Your Unit / Apartment *</label>
+          <select class="f-select" id="iss-unit">
+            <option value="">— Select your unit —</option>
+          </select>
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Your Name *</label>
+          <select class="f-select" id="iss-tenant">
+            <option value="">— Select your unit first —</option>
+          </select>
+        </div>
+
+        <div class="g2">
+          <div class="fg">
+            <label class="f-label">Issue Category *</label>
+            <select class="f-select" id="iss-cat">
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>Structural / Roof</option>
+              <option>Carpentry</option>
+              <option>Painting</option>
+              <option>Welding / Metal</option>
+              <option>Masonry</option>
+              <option>Furniture</option>
+              <option>Security / Gate</option>
+              <option>Water / Pump</option>
+              <option>Common Area</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="f-label">Priority</label>
+            <select class="f-select" id="iss-pri">
+              <option>Normal</option>
+              <option>Urgent</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Date Issue Occurred *</label>
+          <input type="date" class="f-inp" id="iss-date">
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Describe the Issue *</label>
+          <textarea class="f-inp" id="iss-desc" rows="4" placeholder="Please describe the problem in detail — what happened, where exactly, and how long it has been going on…"></textarea>
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Your Email (optional — for updates)</label>
+          <input type="email" class="f-inp" id="iss-email" placeholder="yourname@email.com">
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Attach Photos or Files (up to 3)</label>
+          <input type="file" id="iss-files" multiple accept="image/*,.pdf" style="display:none" onchange="updateFileLabel('iss-files','iss-file-lbl')">
+          <button type="button" class="f-file-btn" onclick="document.getElementById('iss-files').click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="iss-file-lbl">Click to attach photos or documents</span>
+          </button>
+        </div>
+
+        <div class="fg" style="margin-bottom:0">
+          <button class="btn btn-p btn-full" onclick="submitIssue()" id="iss-submit-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit Issue Report
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT TAB -->
+  <div class="tab-pane" id="pane-payment">
+    <div class="card">
+      <div class="card-h">
+        <div class="card-dot" style="background:var(--green)"></div>
+        <div class="card-title">Service Charge Payment Notification</div>
+      </div>
+      <div class="card-b" id="payment-form-wrap">
+        <div class="note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          This notifies the facility manager that you have made a payment. Please upload your payment receipt so it can be confirmed and recorded.
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Your Unit / Apartment *</label>
+          <select class="f-select" id="pay-unit">
+            <option value="">— Select your unit —</option>
+          </select>
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Your Name *</label>
+          <select class="f-select" id="pay-tenant">
+            <option value="">— Select your unit first —</option>
+          </select>
+        </div>
+
+        <div class="g2">
+          <div class="fg">
+            <label class="f-label">Payment Type *</label>
+            <select class="f-select" id="pay-type">
+              <option>Service Charge</option>
+              <option>Water Bill</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="f-label">Amount Paid (₦) *</label>
+            <input type="number" class="f-inp" id="pay-amt" placeholder="e.g. 7400" min="0">
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="fg">
+            <label class="f-label">Date of Payment *</label>
+            <input type="date" class="f-inp" id="pay-date">
+          </div>
+          <div class="fg">
+            <label class="f-label">Period Covered</label>
+            <input type="text" class="f-inp" id="pay-period" placeholder="e.g. Jan–Mar 2026">
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Your Email (optional — for acknowledgement)</label>
+          <input type="email" class="f-inp" id="pay-email" placeholder="yourname@email.com">
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Upload Payment Receipt *</label>
+          <input type="file" id="pay-file" accept="image/*,.pdf" style="display:none" onchange="updateFileLabel('pay-file','pay-file-lbl')">
+          <button type="button" class="f-file-btn" onclick="document.getElementById('pay-file').click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="pay-file-lbl">Click to attach your receipt</span>
+          </button>
+        </div>
+
+        <div class="fg">
+          <label class="f-label">Additional Notes</label>
+          <input type="text" class="f-inp" id="pay-notes" placeholder="Any details you want to add…">
+        </div>
+
+        <div class="fg" style="margin-bottom:0">
+          <button class="btn btn-p btn-full" onclick="submitPayment()" id="pay-submit-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit Payment Notification
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>Mundez Integrated Services &mdash; Facility Manager Tenant Portal</div>
+    <div style="margin-top:6px">For urgent matters contact the facility manager directly</div>
+    <div style="margin-top:5px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap">
+      <a href="mailto:mundezintegratedservices@gmail.com" style="color:var(--amber);text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        mundezintegratedservices@gmail.com
+      </a>
+      <a href="tel:+2348051669043" style="color:var(--amber);text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        +234 805 166 9043
+      </a>
+    </div>
+  </div>
+</main>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+/* ════════════════════════════════════
+   CONFIG — must match main portal
+════════════════════════════════════ */
+const CFG = {
+  sheetId: '1eO1WlDoWMtNr9Wvwx5yOdPZ0dthX0ujLyEQrs5LcZAI',
+  openSheets: 'https://opensheet.elk.sh/1eO1WlDoWMtNr9Wvwx5yOdPZ0dthX0ujLyEQrs5LcZAI/',
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbx3l5TBGM7d36UL7cpO0RFGkd2NfX8d_2S-78a_AaVbSAvCOeqOZXYLuZQzqfSlUemu/exec',
+};
+
+/* ════════════════════════════════════
+   STATE
+════════════════════════════════════ */
+let TENANTS = [];
+let ASSET = null;
+// We need the assetId — grab the first/only active asset
+let ASSET_ID = '';
+
+/* ════════════════════════════════════
+   INIT
+════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', async () => {
+  // Default today on date fields
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('iss-date').value = today;
+  document.getElementById('pay-date').value = today;
+
+  showLoading('Fetching property data…');
+  try {
+    // Load assets — prefer ?asset= URL param
+    const urlAssetId = new URLSearchParams(window.location.search).get('asset') || '';
+    const assetRes = await fetch(CFG.openSheets + 'Assets').then(r => r.json());
+    if (Array.isArray(assetRes) && assetRes.length > 0) {
+      // If a specific asset ID was passed in the URL, use it; otherwise fall back to first active
+      ASSET = (urlAssetId && assetRes.find(a => a.id === urlAssetId))
+        || assetRes.find(a => a.active === 'TRUE' || a.active === true)
+        || assetRes[0];
+      ASSET_ID = ASSET.id || '';
+      document.getElementById('asset-pill').textContent = ASSET.name || 'Estate';
+    }
+
+    // Load tenants
+    const tenRes = await fetch(CFG.openSheets + 'Tenants').then(r => r.json());
+    if (Array.isArray(tenRes)) {
+      TENANTS = tenRes.filter(t =>
+        t.assetId === ASSET_ID && t.status === 'active'
+      );
+    }
+  } catch(e) {
+    console.error('Load error:', e);
+    toast('Could not load property data — please refresh', 'r');
+  }
+  hideLoading();
+
+  // Build unit dropdowns
+  buildUnitDropdown('iss-unit', 'iss-tenant');
+  buildUnitDropdown('pay-unit', 'pay-tenant');
+});
+
+/* ════════════════════════════════════
+   DROPDOWN HELPERS
+════════════════════════════════════ */
+function buildUnitDropdown(unitSelId, tenantSelId) {
+  const unitSel = document.getElementById(unitSelId);
+  const tenSel  = document.getElementById(tenantSelId);
+
+  // Collect unique units from active tenants
+  const units = [...new Set(TENANTS.map(t => t.unit).filter(Boolean))].sort();
+  // Also add any numbered units from asset.units count if known
+  if (ASSET && ASSET.units) {
+    const count = parseInt(ASSET.units) || 0;
+    for (let i = 1; i <= count; i++) {
+      const u = 'Apt ' + i;
+      if (!units.includes(u)) units.push(u);
+    }
+    units.sort();
+  }
+
+  unitSel.innerHTML = '<option value="">— Select your unit —</option>' +
+    units.map(u => `<option value="${u}">${u}</option>`).join('');
+
+  unitSel.onchange = () => {
+    const unit = unitSel.value;
+    const matching = TENANTS.filter(t => t.unit === unit);
+    if (matching.length > 0) {
+      tenSel.innerHTML = matching.map(t =>
+        `<option value="${t.name}">${t.name}</option>`
+      ).join('');
+    } else {
+      // Unit exists but no tenant record — allow manual entry
+      tenSel.innerHTML = '<option value="__manual__">Enter name below</option>';
+    }
+  };
+}
+
+/* ════════════════════════════════════
+   TAB SWITCH
+════════════════════════════════════ */
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('act'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('act'));
+  btn.classList.add('act');
+  document.getElementById('pane-' + tab).classList.add('act');
+}
+
+/* ════════════════════════════════════
+   FILE LABEL
+════════════════════════════════════ */
+function updateFileLabel(inputId, labelId) {
+  const inp = document.getElementById(inputId);
+  const lbl = document.getElementById(labelId);
+  if (!inp || !lbl) return;
+  const files = inp.files;
+  if (!files || !files.length) {
+    lbl.textContent = 'Click to attach';
+    return;
+  }
+  if (files.length === 1) {
+    lbl.textContent = files[0].name;
+  } else {
+    lbl.textContent = files.length + ' files selected';
+  }
+}
+
+/* ════════════════════════════════════
+   API HELPERS
+════════════════════════════════════ */
+async function callAppScript(action, params = {}) {
+  const payload = { action, ...params };
+  const res = await fetch(CFG.appsScriptUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+async function createRecord(sheet, payload) {
+  return callAppScript('create', { sheet, payload: JSON.stringify(payload) });
+}
+
+async function fileToBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = () => rej(new Error('File read failed'));
+    r.readAsDataURL(file);
+  });
+}
+
+function pickerToUK(val) {
+  if (!val) return '';
+  const [y, m, d] = val.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+/* ════════════════════════════════════
+   SUBMIT ISSUE
+════════════════════════════════════ */
+async function submitIssue() {
+  const unit    = document.getElementById('iss-unit').value;
+  const tenant  = document.getElementById('iss-tenant').value;
+  const cat     = document.getElementById('iss-cat').value;
+  const pri     = document.getElementById('iss-pri').value;
+  const dateVal = document.getElementById('iss-date').value;
+  const desc    = document.getElementById('iss-desc').value.trim();
+  const email   = document.getElementById('iss-email').value.trim();
+
+  if (!unit)   { toast('Please select your unit', 'r'); return; }
+  if (!tenant) { toast('Please select your name', 'r'); return; }
+  if (!desc)   { toast('Please describe the issue', 'r'); return; }
+  if (!dateVal){ toast('Please enter the date the issue occurred', 'r'); return; }
+
+  showLoading('Submitting your report…');
+
+  const id = 'TKT-' + Date.now();
+  const reported = pickerToUK(dateVal);
+  const now = new Date().toISOString();
+
+  const payload = {
+    id,
+    assetId:   ASSET_ID,
+    unit,
+    tenant,
+    desc,
+    cat,
+    reported,
+    priority:  pri,
+    status:    'open',
+    assigned:  '',
+    cost:      null,
+    notes:     'Submitted via tenant portal by ' + tenant,
+    notify:    email || '',
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  try {
+    const result = await createRecord('Issues', payload);
+    if (!result.success) throw new Error(result.error || 'Save failed');
+
+    // Upload attached files (up to 3)
+    const files = document.getElementById('iss-files');
+    if (files && files.files.length) {
+      for (const file of Array.from(files.files).slice(0, 3)) {
+        try {
+          const b64 = await fileToBase64(file);
+          showLoading('Uploading photo ' + file.name + '…');
+          const upRes = await callAppScript('uploadFile', {
+            fileData: b64,
+            fileName: 'issue_' + id + '_' + Date.now() + '_' + file.name,
+            mimeType: file.type,
+            folder: 'Issues'
+          });
+          if (upRes.success) {
+            const d = new Date();
+            await createRecord('Media', {
+              id: 'MED-' + Date.now() + '-' + Math.random().toString(36).slice(2,5),
+              assetId: ASSET_ID,
+              year: d.getFullYear(), month: d.getMonth() + 1,
+              name: desc.slice(0, 40),
+              type: file.type.startsWith('video') ? 'video' : file.type === 'application/pdf' ? 'pdf' : 'image',
+              tag: 'Issue',
+              date: reported,
+              fileId: upRes.fileId || '',
+              fileName: file.name,
+              driveUrl: upRes.driveUrl || '',
+              thumbnailUrl: upRes.viewUrl || '',
+              linkedEntityId: id,
+              linkedEntityType: 'Issue',
+              createdAt: now,
+            });
+          }
+        } catch(e) { console.warn('File upload error:', e); }
+      }
+    }
+
+    // Send notification email to tenant if they gave one
+    if (email) {
+      try {
+        await callAppScript('sendEmail', {
+          to: email,
+          subject: `Issue Received — ${unit} · ${cat} · ${ASSET?.name || 'Estate'}`,
+          htmlBody: buildIssueConfirmEmail({ id, unit, cat, desc, priority: pri, date: reported, assetName: ASSET?.name || '' }),
+        });
+      } catch(e) { console.warn('Email send error:', e); }
+    }
+
+    hideLoading();
+    showSuccess('issue-form-wrap',
+      'Issue Reported Successfully',
+      `Your report has been logged (Ref: ${id}). The facility manager has been notified and will follow up shortly.${email ? ' A confirmation has been sent to your email.' : ''}`,
+      'pane-issue'
+    );
+  } catch(e) {
+    hideLoading();
+    console.error('Issue submit error:', e);
+    toast('Submission failed — please try again or contact the manager directly', 'r');
+  }
+}
+
+/* ════════════════════════════════════
+   SUBMIT PAYMENT
+════════════════════════════════════ */
+async function submitPayment() {
+  const unit    = document.getElementById('pay-unit').value;
+  const tenant  = document.getElementById('pay-tenant').value;
+  const type    = document.getElementById('pay-type').value;
+  const amt     = Number(document.getElementById('pay-amt').value);
+  const dateVal = document.getElementById('pay-date').value;
+  const period  = document.getElementById('pay-period').value.trim();
+  const email   = document.getElementById('pay-email').value.trim();
+  const notes   = document.getElementById('pay-notes').value.trim();
+  const fileInp = document.getElementById('pay-file');
+
+  if (!unit)   { toast('Please select your unit', 'r'); return; }
+  if (!tenant) { toast('Please select your name', 'r'); return; }
+  if (!amt)    { toast('Please enter the amount paid', 'r'); return; }
+  if (!dateVal){ toast('Please enter the payment date', 'r'); return; }
+
+  showLoading('Submitting payment notification…');
+
+  const id = 'PAY-' + Date.now();
+  const date = pickerToUK(dateVal);
+  const year = new Date(dateVal).getFullYear();
+  const now = new Date().toISOString();
+
+  let receiptFileId = '', receiptViewUrl = '';
+
+  // Upload receipt
+  if (fileInp && fileInp.files && fileInp.files[0]) {
+    try {
+      const file = fileInp.files[0];
+      showLoading('Uploading receipt…');
+      const b64 = await fileToBase64(file);
+      const upRes = await callAppScript('uploadFile', {
+        fileData: b64,
+        fileName: 'receipt_' + id + '_' + Date.now() + '_' + file.name,
+        mimeType: file.type,
+        folder: 'Receipts'
+      });
+      if (upRes.success) {
+        receiptFileId  = upRes.fileId  || '';
+        receiptViewUrl = upRes.viewUrl || upRes.driveUrl || '';
+      }
+    } catch(e) { console.warn('Receipt upload error:', e); }
+  }
+
+  showLoading('Saving payment record…');
+
+  const payload = {
+    id,
+    assetId:       ASSET_ID,
+    unit,
+    tenant,
+    type,
+    amount:        amt,
+    date,
+    year,
+    period:        period || '',
+    notes:         (notes ? notes + ' | ' : '') + 'Submitted via tenant portal by ' + tenant,
+    notify:        email || '',
+    receipt:       receiptFileId ? 'TRUE' : 'FALSE',
+    receiptFileId,
+    receiptViewUrl,
+    createdAt:     now,
+    updatedAt:     now,
+  };
+
+  try {
+    const result = await createRecord('SC_Payments', payload);
+    if (!result.success) throw new Error(result.error || 'Save failed');
+
+    // Send acknowledgement email
+    if (email) {
+      try {
+        await callAppScript('sendEmail', {
+          to: email,
+          subject: `Payment Received — ${unit} · ${period || date} · ${ASSET?.name || 'Estate'}`,
+          htmlBody: buildPaymentConfirmEmail({ id, unit, tenant, type, amt, date, period, assetName: ASSET?.name || '' }),
+        });
+      } catch(e) { console.warn('Email send error:', e); }
+    }
+
+    hideLoading();
+    showSuccess('payment-form-wrap',
+      'Payment Notification Sent',
+      `Your payment of ₦${amt.toLocaleString()} has been logged (Ref: ${id}). The facility manager will verify and confirm your payment.${email ? ' An acknowledgement has been sent to your email.' : ''}`,
+      'pane-payment'
+    );
+  } catch(e) {
+    hideLoading();
+    console.error('Payment submit error:', e);
+    toast('Submission failed — please try again or contact the manager directly', 'r');
+  }
+}
+
+/* ════════════════════════════════════
+   SUCCESS STATE
+════════════════════════════════════ */
+function showSuccess(wrapId, title, sub, paneId) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap) return;
+  wrap.innerHTML = `
+    <div class="success-box">
+      <div class="success-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="success-title">${title}</div>
+      <p class="success-sub">${sub}</p>
+      <button class="btn btn-g" onclick="resetForm('${wrapId}','${paneId}')">Submit Another</button>
+    </div>`;
+}
+
+function resetForm(wrapId, paneId) {
+  // Reload the page for a clean state
+  location.reload();
+}
+
+/* ════════════════════════════════════
+   EMAIL TEMPLATES
+════════════════════════════════════ */
+function buildIssueConfirmEmail({ id, unit, cat, desc, priority, date, assetName }) {
+  return `
+    <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;background:#0d1117;color:#e2e8f0;border-radius:10px;overflow:hidden">
+      <div style="background:#f59e0b;padding:20px 24px">
+        <div style="font-size:18px;font-weight:700;color:#000">Issue Report Received</div>
+        <div style="font-size:12px;color:#000;opacity:.7;margin-top:3px">${assetName}</div>
+      </div>
+      <div style="padding:24px">
+        <p style="margin-bottom:16px;color:#94a3b8;font-size:14px">Thank you for reporting this issue. The facility manager has been notified.</p>
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <tr><td style="padding:7px 0;color:#64748b;width:120px">Reference</td><td style="padding:7px 0;font-weight:600">${id}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Unit</td><td style="padding:7px 0">${unit}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Category</td><td style="padding:7px 0">${cat}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Priority</td><td style="padding:7px 0">${priority}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Date</td><td style="padding:7px 0">${date}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b;vertical-align:top">Description</td><td style="padding:7px 0">${desc}</td></tr>
+        </table>
+        <p style="margin-top:20px;font-size:12px;color:#64748b">Please keep this reference number for follow-up. You will be contacted once the issue is assigned.</p>
+      </div>
+    </div>`;
+}
+
+function buildPaymentConfirmEmail({ id, unit, tenant, type, amt, date, period, assetName }) {
+  return `
+    <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;background:#0d1117;color:#e2e8f0;border-radius:10px;overflow:hidden">
+      <div style="background:#22c55e;padding:20px 24px">
+        <div style="font-size:18px;font-weight:700;color:#000">Payment Notification Received</div>
+        <div style="font-size:12px;color:#000;opacity:.7;margin-top:3px">${assetName}</div>
+      </div>
+      <div style="padding:24px">
+        <p style="margin-bottom:16px;color:#94a3b8;font-size:14px">Your payment notification has been received and is pending verification by the facility manager.</p>
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <tr><td style="padding:7px 0;color:#64748b;width:120px">Reference</td><td style="padding:7px 0;font-weight:600">${id}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Tenant</td><td style="padding:7px 0">${tenant} · ${unit}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Type</td><td style="padding:7px 0">${type}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Amount</td><td style="padding:7px 0;font-weight:700;color:#22c55e">₦${Number(amt).toLocaleString()}</td></tr>
+          <tr><td style="padding:7px 0;color:#64748b">Date</td><td style="padding:7px 0">${date}</td></tr>
+          ${period ? `<tr><td style="padding:7px 0;color:#64748b">Period</td><td style="padding:7px 0">${period}</td></tr>` : ''}
+        </table>
+        <p style="margin-top:20px;font-size:12px;color:#64748b">The facility manager will confirm and update your payment status. Keep this reference for your records.</p>
+      </div>
+    </div>`;
+}
+
+/* ════════════════════════════════════
+   LOADING / TOAST
+════════════════════════════════════ */
+function showLoading(msg) {
+  const ov = document.getElementById('loading-ov');
+  const tx = document.getElementById('loading-txt');
+  if (ov) ov.classList.add('show');
+  if (tx) tx.textContent = msg || 'Loading…';
+}
+function hideLoading() {
+  const ov = document.getElementById('loading-ov');
+  if (ov) ov.classList.remove('show');
+}
+function toast(msg, type) {
+  const wrap = document.getElementById('toast-wrap');
+  if (!wrap) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || 'i');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+</script>
+</body>
+</html>
